@@ -69,12 +69,15 @@ app.methode_HTTP("/path",(req,res)=>{....});
  */
 // business logic : All matches 
 app.get("/matches",(req,res)=>{
-    console.log("Get All matches")}
+    console.log("Get All matches");
+    res.json({ matches: matchesTab});
+}
 );
 
 // business logic : match by id 
 app.get("/matches/:id",(req,res)=>{
-    console.log("Get match by Id ")
+    console.log("Get match by Id ");
+    
 });
 
 
