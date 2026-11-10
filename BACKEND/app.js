@@ -103,7 +103,21 @@ app.get("/matches/:id", (req, res) => {
 
 // business logic : delete match by Id
 app.delete("/matches/:id", (req, res) => {
-    console.log("delete match by ID")
+    console.log("delete match by ID");
+    let isDelete = false;
+    // recuperer l'id 
+    let matchId = req.params.id;
+    for (let i = 0; i < matchesTab.length; i++) {
+        if (matchesTab[i].id == matchId) {
+            matchesTab.splice(i,1);
+            isDelete = true;
+            break;
+        }
+        
+    }
+    isDelete ? res.json({ msg: "match deleted with success" }) : res.json({msg:"match not found"});
+
+
 });
 
 // business logic : add match 
