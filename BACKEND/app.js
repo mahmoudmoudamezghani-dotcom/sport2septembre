@@ -123,7 +123,10 @@ app.delete("/matches/:id", (req, res) => {
 // business logic : add match 
 app.post("/matches", (req, res) => {
     console.log("addition match");
+    // Get object from request body
     let obj = req.body;
+    matchesTab.push(obj);
+    res.json({ msg:"Match added with success" });
 });
 
 // business logic : update match 
