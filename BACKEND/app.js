@@ -79,7 +79,7 @@ app.get("/matches/:id", (req, res) => {
     console.log("Get match by Id ");
     // get id value from param
     let matchId = req.params.id;
-    let foundMatch ;
+    let foundMatch;
     // search match by ID
     // boucle de recherche id 
     for (let i = 0; i < matchesTab.length; i++) {
@@ -97,7 +97,7 @@ app.get("/matches/:id", (req, res) => {
         
     }
     */
-    foundMatch ? res.json({ elt:foundMatch }) : res.json({ msg:"Match not found" });
+    foundMatch ? res.json({ elt: foundMatch }) : res.json({ msg: "Match not found" });
 });
 
 
@@ -109,13 +109,13 @@ app.delete("/matches/:id", (req, res) => {
     let matchId = req.params.id;
     for (let i = 0; i < matchesTab.length; i++) {
         if (matchesTab[i].id == matchId) {
-            matchesTab.splice(i,1);
+            matchesTab.splice(i, 1);
             isDelete = true;
             break;
         }
-        
+
     }
-    isDelete ? res.json({ msg: "match deleted with success" }) : res.json({msg:"match not found"});
+    isDelete ? res.json({ msg: "match deleted with success" }) : res.json({ msg: "match not found" });
 
 
 });
@@ -126,7 +126,7 @@ app.post("/matches", (req, res) => {
     // Get object from request body
     let obj = req.body;
     matchesTab.push(obj);
-    res.json({ msg:"Match added with success" });
+    res.json({ msg: "Match added with success" });
 });
 
 // business logic : update match 
