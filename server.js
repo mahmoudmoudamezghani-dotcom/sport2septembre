@@ -13,6 +13,6 @@ app.listen((3000), () => {
 const app = require('./backend/app');
 // server is listennig on port 3000
 app.listen((3000), () => {
-    console.log("server is runnig on port 3000...")
+    console.log("server is runnig on port 3000........")
 });
 
