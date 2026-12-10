@@ -97,6 +97,7 @@ app.get("/matches/:id", (req, res) => {
         
     }
     */
+    // condition d'appel ternary operator
     foundMatch ? res.json({ elt: foundMatch }) : res.json({ msg: "Match not found" });
 });
 
